@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Dashboard - Meeting Recorder</title>
+<style>
+   :root {
+    --bg-gradient: linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%);
+    --card-bg: #ffffff;
+    --primary-color: #00b894;
+    --primary-dark: #009970;
+    --text-color: #222;
+    --input-bg: #f5f5f5;
+    --input-text: #222;
+    --error-color: #e74c3c;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body.bg {
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .glass-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    max-width: 900px;
+    width: 100%;
+    padding: 40px 50px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    color: var(--text-color);
+  }
+  h1, h2 {
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  h2 {
+    margin: 30px 0 15px;
+    font-size: 1.6rem;
+  }
+  p.desc {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #555;
+  }
+  /* Flash messages */
+  .flash {
+    max-width: 600px;
+    margin: 15px auto 25px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .flash-success {
+    background-color: #eafaf1;
+    color: #1e7d4c;
+    border: 1px solid #00b894;
+  }
+  .flash-danger {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid var(--error-color);
+  }
+  /* Forms */
+  form {
+    max-width: 480px;
+    margin: 0 auto 30px;
+    background: #fafafa;
+    padding: 20px 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    color: #333;
+  }
+  input[type="text"],
+  input[type="datetime-local"],
+  input[type="url"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    color: var(--input-text);
+    background: var(--input-bg);
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="datetime-local"]:focus,
+  input[type="url"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+  button {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+    color: white;
+    background: var(--primary-color);
+  }
+  button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+  .btn-join {
+    background: #3498db;
+  }
+  .btn-join:hover {
+    background: #2c80b4;
+  }
+  .btn-stop {
+    background: #e74c3c;
+  }
+  .btn-stop:hover {
+    background: #c0392b;
+  }
+  .meet-link {
+    max-width: 480px;
+    margin: 10px auto 25px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+  .meet-link a {
+    color: #2980b9;
+    text-decoration: none;
+  }
+  .meet-link a:hover {
+    text-decoration: underline;
+  }
+  pre {
+    max-width: 700px;
+    margin: 0 auto 25px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    overflow-y: auto;
+    max-height: 300px;
+    white-space: pre-wrap;
+    color: #333;
+  }
+  ul {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding-left: 20px;
+    font-size: 1rem;
+    color: #444;
+  }
+  ul li {
+    margin-bottom: 8px;
+  }
+  .btn.logout {
+    display: block;
+    width: 140px;
+    margin: 30px auto 0;
+    padding: 12px 0;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    background: #e74c3c;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .btn.logout:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+  }
+  @media (max-width: 600px) {
+    .glass-card {
+      padding: 25px 18px;
+    }
+  }
+ </style>
+<script>
+  function openMeeting(url) {
+    window.open(url, "_blank");
+  }
+</script>
+</head>
+<body class="bg">
+  <div class="glass-card">
+    <h1>Welcome, {{ user }}</h1>
+    <p class="desc">This is your meeting recorder dashboard.</p>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Create Google Meet Form -->
+    <h2>Create Google Meet</h2>
+    <form method="post" action="{{ url_for('create_meeting') }}">
+      <label for="meeting_title">Meeting Title:</label>
+      <input type="text" id="meeting_title" name="meeting_title" placeholder="Enter meeting title" required />
+
+      <label for="start_datetime">Start Date & Time:</label>
+      <input type="datetime-local" id="start_datetime" name="start_datetime" required />
+
+      <label for="end_datetime">End Date & Time:</label>
+      <input type="datetime-local" id="end_datetime" name="end_datetime" required />
+
+      <button type="submit">Create Google Meet</button>
+    </form>
+
+    {% if meet_link %}
+      <div class="meet-link">
+        Google Meet created! <a href="{{ meet_link }}" target="_blank" rel="noopener">{{ meet_link }}</a>
+      </div>
+    {% endif %}
+
+    <!-- Join Meeting & Start Recording Form -->
+    <form method="post" onsubmit="openMeeting(this.meet_link.value)">
+      <input type="hidden" name="action" value="join" />
+      <input type="url" name="meet_link" placeholder="https://meet.google.com/..." required value="{{ meet_link or '' }}" />
+      <button type="submit" class="btn-join">Join Meeting & Start Recording</button>
+    </form>
+
+    <!-- Stop Recording Form -->
+    <form method="post">
+      <input type="hidden" name="action" value="stop" />
+      <button type="submit" class="btn-stop">⏹ Stop Recording</button>
+    </form>
+
+    <!-- Transcript & Bullet Points -->
+    {% if transcript %}
+      <h2>Transcript</h2>
+      <pre>{{ transcript }}</pre>
+
+      <h2>Bullet Points</h2>
+      <ul>
+        {% for point in bullet_points %}
+          <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <!-- PDF Download and Email -->
+    {% if pdf_file %}
+      <p style="text-align:center; margin-bottom: 15px;">
+        <a href="{{ url_for('static', filename=pdf_file) }}" download style="color: var(--primary-color); font-weight: 700; text-decoration:none; text-shadow: 0 0 6px var(--primary-color);">
+          📄 Download PDF Summary
+        </a>
+      </p>
+
+      <form class="email-send-form" method="post" action="{{ url_for('send_email') }}">
+        <input type="hidden" name="pdf_file" value="{{ pdf_file }}" />
+        <button type="submit">📧 Send Summary via Email</button>
+      </form>
+    {% endif %}
+
+
+    <!-- Logout -->
+     <a href="{{ url_for('logout') }}" class="btn logout">Logout</a>
+
+
+</body>
+</html>
